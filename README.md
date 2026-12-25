@@ -24,7 +24,7 @@ cd relay-edge
 go run ./cmd/relay-edge   # HTTPS by default, self-signed under ./data/tls
 ```
 
-Open <https://127.0.0.1:18086/ui/> and accept the certificate warning (`EDGE_TLS=0` gives plain HTTP). Publishing events needs a running Relay, or relay-pubsub in front of one: [Publish into Relay](docs/OVERVIEW.md#publish-into-relay).
+Open <https://127.0.0.1:18086/ui/> and accept the certificate warning (`EDGE_TLS=0` gives plain HTTP). Publishing events needs a running Relay (the Relay core is private, see [relay-site](https://github.com/zyvorai/relay-site)), or relay-pubsub in front of one: [Publish into Relay](docs/OVERVIEW.md#publish-into-relay).
 
 The API is open until you set `EDGE_API_TOKEN`; set it before exposing the server. [Production checklist](docs/PRODUCTION.md)
 
@@ -54,13 +54,7 @@ The API is open until you set `EDGE_API_TOKEN`; set it before exposing the serve
 
 ## Maturity
 
-relay-edge is a small, source-available (Zyvor Production Licence v2.0) **synthetic site/event
-generator** — it exists to give Zyvor Relay realistic topology and traffic
-to develop and demo against, without real IoT hardware. It's a narrower
-category than general IoT platforms: closer in spirit to a synthetic
-telemetry/topology generator than to a full IoT
-device-management product — it doesn't manage real fleets, only simulates
-and stamps events feeding one specific downstream (Relay).
+relay-edge is a small, source-available (Zyvor Production Licence v2.0) synthetic site and event generator: it gives Zyvor Relay realistic topology and traffic to develop and demo against without IoT hardware. It does not manage real devices or fleets.
 
 **Maturity, stated honestly**: engineering preview. A controlled-site event feeder after the
 [PRODUCTION](docs/PRODUCTION.md) checklist; **not** a device manager.
