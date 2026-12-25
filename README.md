@@ -1,9 +1,6 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/social/relay-edge-banner-dark.png">
-  <img src="docs/social/relay-edge-banner-light.png" width="840" alt="relay-edge: simulated sites that feed Zyvor Relay. Farm, firewater, remote-edge and fleet simulators.">
-</picture>
+<img src="docs/assets/hero.svg" width="100%" alt="relay-edge: simulated sites that feed Zyvor Relay. Farm, firewater, remote-edge and fleet simulators.">
 
 [![CI](https://github.com/zyvorai/relay-edge/actions/workflows/ci.yml/badge.svg)](https://github.com/zyvorai/relay-edge/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/zyvorai/relay-edge?label=release&color=0071e3)](https://github.com/zyvorai/relay-edge/releases)
