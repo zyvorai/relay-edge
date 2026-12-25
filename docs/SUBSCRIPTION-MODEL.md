@@ -1,6 +1,6 @@
 # relay-edge: support subscriptions
 
-relay-edge is source-available software under the Zyvor Production Licence v2.0. A 30-day trial is available on request from sales@zyvor.dev (a paid evaluation Order at no charge); production and any other use needs a paid Order under the Zyvor Production Licence v2.0. ([pricing](https://zyvor.dev/pricing))
+relay-edge is source-available software under the Zyvor Production Licence v2.0. Under the [Free Use Addendum](https://github.com/zyvorai/relay-edge/blob/main/FREE-USE-ADDENDUM.md), evaluation is free for 60 days on any number of nodes (no production use), and use on up to 3 nodes for your own internal operations, production included, is free; beyond that a paid Order is needed
 
 Teams that want supported releases and defined response targets can buy an annual **support subscription** from Zyvor.
 
@@ -25,7 +25,7 @@ Prices are in the [Pricing](#pricing) section below; custom pricing: contact [sa
 
 ## Pricing
 
-The support subscription is priced per device per year, on one ladder shared by Fleet, Relay, Device Agent, OTA and Nodra, with an annual minimum of USD 5,000 (INR 495,600 incl. GST in India) that applies to every step. A commercial license is required to run the software.
+The support subscription is priced per device per year, on one ladder shared by Fleet, Relay, Device Agent, OTA and Nodra, with an annual minimum of USD 5,000 (INR 495,600 incl. GST in India) that applies to every step. A commercial license is required to run the software beyond the free grants of the [Free Use Addendum](https://github.com/zyvorai/relay-edge/blob/main/FREE-USE-ADDENDUM.md).
 
 | Devices | Elsewhere (USD, excl. tax) | India (INR, incl. 18% GST) |
 |---|---|---|
