@@ -10,6 +10,8 @@
 
 </div>
 
+<p align="center"><b>A farm, a fire-water plant and a device fleet on your laptop, no hardware.</b></p>
+
 ![The home control room of the embedded web UI](docs/assets/ux/00-overview.png)
 
 The upstream companion for Zyvor Relay: site topology, IoT simulators and stamped events that publish into Relay, through [relay-pubsub](https://github.com/zyvorai/relay-pubsub) or direct, with browser control rooms and no real hardware.
@@ -30,14 +32,54 @@ The API is open until you set `EDGE_API_TOKEN`; set it before exposing the serve
 
 ## What you get
 
-| Feature | What it does |
-|---|---|
-| **Stamped events** | Every event gets season, site, zone, recipients and a verification probe before Relay sees it. |
-| **Four simulators** | Farm, fire-water plant, remote-edge site and device fleet. [Simulators](docs/SIMULATORS.md) |
-| **Control rooms** | Browser views at `/ui` with live SSE streams. |
-| **Two publish paths** | relay-pubsub (Google Pub/Sub wire) or direct to Relay. [Relay](docs/RELAY.md) |
-| **Replay and chaos** | Seeded simulators, an event journal, time-scaled replay and seeded fault injection. [Replay](docs/REPLAY.md) |
-| **Operate** | Bearer auth, rate limiting, Prometheus metrics, structured logs and backups. [Configuration](docs/CONFIGURATION.md) |
+<table>
+<tr>
+<td width="33%" valign="top">
+
+**Stamped events**
+
+Every event gets season, site, zone, recipients and a verification probe before Relay sees it.
+
+</td>
+<td width="33%" valign="top">
+
+**Four simulators**
+
+Farm, fire-water plant, remote-edge site and device fleet. [Simulators](docs/SIMULATORS.md)
+
+</td>
+<td width="33%" valign="top">
+
+**Control rooms**
+
+Browser views at `/ui` with live SSE streams.
+
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+
+**Two publish paths**
+
+relay-pubsub (Google Pub/Sub wire) or direct to Relay. [Relay](docs/RELAY.md)
+
+</td>
+<td width="33%" valign="top">
+
+**Replay and chaos**
+
+Seeded simulators, an event journal, time-scaled replay and seeded fault injection. [Replay](docs/REPLAY.md)
+
+</td>
+<td width="33%" valign="top">
+
+**Operate**
+
+Bearer auth, rate limiting, Prometheus metrics, structured logs and backups. [Configuration](docs/CONFIGURATION.md)
+
+</td>
+</tr>
+</table>
 
 ## How it works
 
