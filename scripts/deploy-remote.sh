@@ -17,10 +17,17 @@ REMOTE_DIR="${REMOTE_DIR:-.deployments/zyvor-relay-edge}"
 EDGE_PORT="${EDGE_PORT:-18086}"
 USE_SYSTEMD="${USE_SYSTEMD:-auto}"
 
-# Auth is on by default. Auto-generate a token if the caller didn't supply
-# one, so a bare `deploy-remote.sh <HOST>` can never produce an open API.
+# Keep the credentials of an existing install. A value in the environment wins.
+# A failed read stops the deploy rather than replacing what is installed.
+EXISTING_ENV="$(ssh -o BatchMode=yes "${USER}@${HOST}" "f=\$HOME/${REMOTE_DIR}/relay-edge.env; if [ -e \"\$f\" ]; then cat \"\$f\"; fi")"
+existing() { printf '%s\n' "$EXISTING_ENV" | sed -n "s/^$1=//p" | head -n1; }
+
+# Auth is on by default. Generate a token on the first deploy if the caller
+# didn't supply one, so a bare `deploy-remote.sh <HOST>` can never produce an
+# open API.
 EDGE_API_TOKEN_GENERATED=0
-if [[ -z "${EDGE_API_TOKEN:-}" ]]; then
+EDGE_API_TOKEN="${EDGE_API_TOKEN:-$(existing EDGE_API_TOKEN)}"
+if [[ -z "$EDGE_API_TOKEN" ]]; then
   EDGE_API_TOKEN="$(openssl rand -hex 32 2>/dev/null || head -c32 /dev/urandom | od -An -tx1 | tr -d ' \n')"
   EDGE_API_TOKEN_GENERATED=1
 fi
@@ -53,7 +60,7 @@ if [[ -n "${RELAY_AUTH_TOKEN:-}" ]]; then
 elif [[ -f /tmp/lab-relay.jwt ]]; then
   cp /tmp/lab-relay.jwt "$TOK_FILE"
 else
-  : >"$TOK_FILE"
+  printf '%s' "$(existing RELAY_AUTH_TOKEN)" >"$TOK_FILE"
 fi
 scp -o BatchMode=yes "$TOK_FILE" "${USER}@${HOST}:/tmp/relay-edge.jwt"
 rm -f "$TOK_FILE"
@@ -65,7 +72,7 @@ if [[ -n "${GATEWAY_AUTH_TOKEN:-}" ]]; then
 elif [[ -f /tmp/lab-gateway.token ]]; then
   cp /tmp/lab-gateway.token "$GW_FILE"
 else
-  : >"$GW_FILE"
+  printf '%s' "$(existing GATEWAY_AUTH_TOKEN)" >"$GW_FILE"
 fi
 scp -o BatchMode=yes "$GW_FILE" "${USER}@${HOST}:/tmp/relay-edge-gateway.token"
 rm -f "$GW_FILE"
@@ -157,7 +164,7 @@ echo "    http may still work only if EDGE_TLS=0"
 echo "Smoke: EDGE=https://${HOST}:${EDGE_PORT} ./scripts/smoke.sh"
 echo "       EDGE=https://${HOST}:${EDGE_PORT} ./scripts/smoke-fleet.sh"
 if [[ "$EDGE_API_TOKEN_GENERATED" == "1" ]]; then
-  echo "Generated EDGE_API_TOKEN (save this — not stored anywhere else): ${EDGE_API_TOKEN}"
+  echo "Generated EDGE_API_TOKEN (kept in ~/${REMOTE_DIR}/relay-edge.env on the host and reused): ${EDGE_API_TOKEN}"
 fi
 if [[ "$EDGE_REQUIRE_AUTH" == "0" ]]; then
   echo "WARNING: deployed with EDGE_REQUIRE_AUTH=0 — API is open."
