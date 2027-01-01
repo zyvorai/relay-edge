@@ -150,7 +150,7 @@ BUILDER=podman ./deploy/scripts/deploy-k8s-remote.sh <HOST>
 # Or pull a published image into your own cluster:
 helm upgrade --install relay-edge deploy/helm/relay-edge \
   --set image.repository=ghcr.io/zyvorai/relay-edge \
-  --set image.tag=v0.1.2
+  --set image.tag=v0.1.6
 ```
 
 Optional Helm values: `edge.enabledFamilies` (`EDGE_ENABLED_FAMILIES`), `edge.gatewayAuthTokenKey`, `edge.apiTokenKey` (`EDGE_API_TOKEN`), `edge.requireAuth` (**defaults `false`** — explicitly set `true` + `apiTokenKey` for anything beyond a lab), `tls.existingSecret`, `ingress.*`, `backup.enabled` (renders a CronJob running `backup-data.sh` against the data PVC — see [PRODUCTION.md § Backup and restore](PRODUCTION.md#backup-and-restore)). Production starting point: `values-production.yaml` · checklist: [PRODUCTION.md](PRODUCTION.md).
