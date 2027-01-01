@@ -211,7 +211,11 @@ func (s *Server) listJournal(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, 400, map[string]any{"error": err.Error()})
 		return
 	}
-	items := filterOrigin(s.pipe.Journal.List(after, int(min(limit, journal.MaxListPageLimit))), r.URL.Query().Get("origin"))
+	page := journal.MaxListPageLimit
+	if limit < journal.MaxListPageLimit {
+		page = int(limit)
+	}
+	items := filterOrigin(s.pipe.Journal.List(after, page), r.URL.Query().Get("origin"))
 	writeJSON(w, 200, map[string]any{"items": items, "count": len(items), "retained": s.pipe.Journal.Len(), "capacity": s.pipe.Journal.Cap()})
 }
 
@@ -231,8 +235,11 @@ func (s *Server) exportJournal(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, 400, map[string]any{"error": err.Error()})
 		return
 	}
-	limit = min(max(limit, 1), replay.MaxEvents)
-	items := filterOrigin(s.pipe.Journal.Range(from, to, int(limit)), r.URL.Query().Get("origin"))
+	events := replay.MaxEvents
+	if limit < replay.MaxEvents {
+		events = int(max(limit, 1))
+	}
+	items := filterOrigin(s.pipe.Journal.Range(from, to, events), r.URL.Query().Get("origin"))
 	switch f := r.URL.Query().Get("format"); f {
 	case "", "ndjson":
 		w.Header().Set("Content-Type", "application/x-ndjson")

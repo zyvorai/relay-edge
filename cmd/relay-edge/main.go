@@ -6,6 +6,7 @@ package main
 import (
 	"context"
 	"log/slog"
+	"math"
 	"net/http"
 	"os"
 	"os/signal"
@@ -91,6 +92,15 @@ func envInt64(k string, def int64) int64 {
 		return def
 	}
 	return n
+}
+
+// envInt is envInt64 for an int setting, capped so it cannot wrap on a 32 bit build.
+func envInt(k string, def int64) int {
+	n := envInt64(k, def)
+	if n > math.MaxInt32 {
+		return math.MaxInt32
+	}
+	return int(n)
 }
 
 func splitSAN(s string) []string {
@@ -196,12 +206,12 @@ func main() {
 		APIToken:     apiToken,
 		Logs:         logs,
 		SimSeed:      envSeed("EDGE_SIM_SEED"),
-		JournalCap:   int(envInt64("EDGE_JOURNAL_MAX", 0)),
+		JournalCap:   envInt("EDGE_JOURNAL_MAX", 0),
 		MaxBodyBytes: envInt64("EDGE_MAX_BODY_BYTES", 8<<20),
 
 		// 0 (default) disables rate limiting entirely.
 		RateLimitRPS:   float64(envInt64("EDGE_RATE_LIMIT_RPS", 0)),
-		RateLimitBurst: int(envInt64("EDGE_RATE_LIMIT_BURST", 20)),
+		RateLimitBurst: envInt("EDGE_RATE_LIMIT_BURST", 20),
 	})
 	handler := api.Handler()
 
