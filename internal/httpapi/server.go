@@ -1,4 +1,4 @@
-// Copyright 2026 Zyvor AI Labs · https://zyvor.dev
+// Copyright 2027 Zyvor AI Labs · https://zyvor.dev
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 package httpapi
@@ -218,7 +218,7 @@ func (s *Server) health(w http.ResponseWriter, _ *http.Request) {
 		"product":       "relay-edge",
 		"version":       s.version,
 		"modules":       s.mountedModules,
-		"copyright":     "© 2026 Zyvor AI Labs",
+		"copyright":     "© 2027 Zyvor AI Labs",
 		"vendor":        "https://zyvor.dev",
 		"tls":           s.tlsEnabled,
 		"auth_required": s.apiToken != "",

@@ -1,4 +1,4 @@
-// Copyright 2026 Zyvor AI Labs · https://zyvor.dev
+// Copyright 2027 Zyvor AI Labs · https://zyvor.dev
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 package httpapi
@@ -60,7 +60,7 @@ func (s *Server) snapshotConfigLocked() adminView {
 	view := adminView{
 		Version:      s.version,
 		Product:      "relay-edge",
-		Copyright:    "© 2026 Zyvor AI Labs",
+		Copyright:    "© 2027 Zyvor AI Labs",
 		VendorURL:    "https://zyvor.dev",
 		TLSEnabled:   s.tlsEnabled,
 		TLSCert:      s.tlsCertPath,
