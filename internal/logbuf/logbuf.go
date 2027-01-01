@@ -60,8 +60,7 @@ func (r *Ring) Lines(n int) []string {
 	if n <= 0 || n > len(r.lines) {
 		n = len(r.lines)
 	}
-	out := make([]string, n)
-	copy(out, r.lines[len(r.lines)-n:])
+	out := append([]string{}, r.lines[len(r.lines)-n:]...)
 	return out
 }
 

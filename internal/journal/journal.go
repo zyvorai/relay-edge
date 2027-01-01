@@ -135,7 +135,7 @@ func (j *Journal) List(afterSeq int64, limit int) []Entry {
 	}
 	j.mu.Lock()
 	defer j.mu.Unlock()
-	out := make([]Entry, 0, limit)
+	out := []Entry{}
 	for _, e := range j.entries {
 		if e.Seq > afterSeq {
 			out = append(out, e)
