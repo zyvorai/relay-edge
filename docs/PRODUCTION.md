@@ -97,7 +97,7 @@ kubectl create secret generic relay-edge-secrets \
 
 helm upgrade --install relay-edge ./deploy/helm/relay-edge \
   -f ./deploy/helm/relay-edge/values-production.yaml \
-  --set image.tag=v0.1.2
+  --set image.tag=v0.1.6
 ```
 
 ---
