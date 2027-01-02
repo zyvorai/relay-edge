@@ -76,7 +76,7 @@ jobs:
           done
           (cd dist && sha256sum relay-edge-* > SHA256SUMS)
 
-      - uses: sigstore/cosign-installer@v4
+      - uses: sigstore/cosign-installer@v4.1.4
       - name: Sign SHA256SUMS (keyless OIDC)
         env:
           COSIGN_YES: "true"
